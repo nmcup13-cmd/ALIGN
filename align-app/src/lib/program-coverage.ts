@@ -27,6 +27,45 @@ export interface ProgramCoverage {
   overallCoveragePercent: number | null;
 }
 
+// Target for every coverage KPI: 100% (every CLO/PLO backed by confirmed evidence).
+export const COVERAGE_TARGET = 100;
+
+export interface TermTrendPoint {
+  label: string;
+  semester: string;
+  academicYear: number;
+  percent: number | null;
+}
+
+// Coverage per (academic_year, semester) found in the curriculum's teaching records, oldest first.
+export async function computeTermTrend(curriculumId: string, maxTerms = 8): Promise<TermTrendPoint[]> {
+  const snap = await adminDb
+    .collection("teaching_records")
+    .where("curriculum_id", "==", curriculumId)
+    .where("is_deleted", "==", false)
+    .get();
+  const terms = new Map<string, { semester: string; academicYear: number }>();
+  for (const d of snap.docs) {
+    const { semester, academic_year } = d.data() as { semester?: string; academic_year?: number };
+    if (!semester || !academic_year) continue;
+    terms.set(`${academic_year}-${semester}`, { semester, academicYear: academic_year });
+  }
+  const order = (s: string) => (s === "summer" ? 3 : Number(s) || 0);
+  const sorted = [...terms.values()]
+    .sort((a, b) => a.academicYear - b.academicYear || order(a.semester) - order(b.semester))
+    .slice(-maxTerms);
+  return Promise.all(
+    sorted.map(async (t) => {
+      const p = await computeProgramCoverage(curriculumId, { semester: t.semester, academicYear: t.academicYear });
+      return {
+        ...t,
+        label: `${t.semester === "summer" ? "ฤดูร้อน" : t.semester}/${t.academicYear}`,
+        percent: p.overallCoveragePercent,
+      };
+    }),
+  );
+}
+
 export async function computeProgramCoverage(curriculumId: string, filter?: TermFilter): Promise<ProgramCoverage> {
   const curriculumRef = adminDb.collection("curricula").doc(curriculumId);
 
