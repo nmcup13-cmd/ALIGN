@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALIGN — ขั้นตอนใช้งาน (1 หน้า)</title>
+<style>
+@page{size:A4 landscape;margin:10mm}
+:root{--bg:#F6F2EA;--surface:#FDFBF7;--line:#E2D9C8;--text:#2B2620;--sub:#6B6255;--green:#5B6E4F;--greent:#E8ECE2;--draft:#B8863C;--draftt:#F3E6CE;--gap:#A65D45;--gapt:#F5E3DC}
+*{box-sizing:border-box;margin:0}
+body{font-family:'IBM Plex Sans Thai Looped','Noto Sans Thai','Sarabun','Tahoma',sans-serif;background:var(--bg);color:var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:277mm;min-height:190mm;margin:0 auto;padding:5mm 8mm;display:flex;flex-direction:column;gap:5px}
+header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--green);padding-bottom:6px}
+h1{font-size:22px;font-weight:700}h1 small{font-size:15px;font-weight:400;color:var(--sub);margin-left:10px}
+.url{font-family:monospace;font-size:14px;color:var(--green)}
+.lane{border:2px solid var(--line);border-radius:12px;background:var(--surface);padding:7px 10px}
+.lane h2{font-size:13px;color:var(--green);margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.lane h2 span{background:var(--green);color:#fff;border-radius:999px;padding:1px 12px;font-size:13px;font-weight:600}
+.flow{display:flex;align-items:stretch;gap:0}
+.step{flex:1;border:2px solid var(--green);background:var(--greent);border-radius:10px;padding:6px 8px;position:relative;min-width:0}
+.step .n{position:absolute;top:-11px;left:10px;background:var(--green);color:#fff;border-radius:999px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.step b{display:block;font-size:13.5px;margin-top:5px;line-height:1.25}
+.step p{font-size:11px;color:var(--sub);margin-top:2px;line-height:1.3}
+.step.ai{border:2px dashed var(--draft);background:var(--draftt)}
+.step.ai .n{background:var(--draft)}
+.step.once{background:#fff}
+.arrow{width:20px;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:18px;flex:none}
+.down{text-align:center;font-size:13px;color:var(--sub);line-height:1}
+.down b{display:inline-block;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:1px 14px;color:var(--text)}
+.side{display:flex;gap:8px;margin-top:5px}
+.side div{flex:1;border-radius:8px;padding:4px 8px;font-size:11px;line-height:1.35}
+.fix{background:var(--gapt);border:1.5px solid var(--gap)}
+.fix b{color:var(--gap)}
+.info{background:#fff;border:1.5px solid var(--line)}
+.admin{background:#fff;border:1.5px dashed var(--sub)}
+.lane.adm{border-color:#6E7B8B}
+.lane.adm h2{color:#4d5967}.lane.adm h2 span{background:#6E7B8B}
+.step.a{border:2px solid #6E7B8B;background:#E9EDF1}.step.a .n{background:#6E7B8B}
+.step.a.ai{border:2px dashed var(--draft);background:var(--draftt)}.step.a.ai .n{background:var(--draft)}
+footer{display:flex;gap:12px;font-size:11px;color:var(--sub);justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:6px}
+footer .key{display:flex;gap:14px}
+i.s{display:inline-block;width:18px;height:11px;border-radius:3px;vertical-align:middle;margin-right:4px}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <h1>ALIGN<small>ขั้นตอนใช้งาน อาจารย์ผู้สอน และ ผู้บริหารหลักสูตร</small></h1>
+  <div class="url">align-app-sage.vercel.app</div>
+</header>
+
+<section class="lane">
+  <h2><span>ทำครั้งเดียว</span> ตั้งต้นใช้งาน (ต่อรายวิชา)</h2>
+  <div class="flow">
+    <div class="step once"><div class="n">1</div><b>สมัครใช้งาน</b><p>กรอกชื่อ อีเมล รหัสผ่าน แล้วรอผู้บริหารหลักสูตรอนุมัติ</p></div>
+    <div class="arrow">➜</div>
+    <div class="step"><div class="n">2</div><b>เข้าสู่ระบบ</b><p>ล็อกอินด้วยอีเมล/รหัสผ่านเมื่อได้รับอนุมัติ</p></div>
+    <div class="arrow">➜</div>
+    <div class="step"><div class="n">3</div><b>เพิ่มรายวิชา</b><p>เมนู “รายวิชา” → + เพิ่มรายวิชาใหม่ → เลือกหลักสูตรและวิชา</p></div>
+    <div class="arrow">➜</div>
+    <div class="step"><div class="n">4</div><b>ใส่ CLO และผูก PLO</b><p>“จัดการ CLO” → พิมพ์เอง หรือ <u>อัปโหลด syllabus (.docx)</u> แล้วกด “ดึง CLO และ PLO จากไฟล์” → คลิกชิป PLO ให้เป็น ✓</p></div>
+  </div>
+  <div class="side">
+    <div class="admin"><b>ผู้บริหารหลักสูตร</b> เป็นผู้อนุมัติบัญชีที่หน้า “จัดการบัญชีผู้ใช้”</div>
+    <div class="info"><b>ต้องผูก CLO–PLO อย่างน้อย 1 คู่</b> จึงจะขึ้นปุ่ม “บันทึกการสอน”</div>
+  </div>
+</section>
+
+<div class="down"><b>▼ จากนั้นทำซ้ำทุกสัปดาห์ที่สอน</b></div>
+
+<section class="lane">
+  <h2><span>ทำทุกสัปดาห์</span> บันทึกการสอน → AI → ยืนยัน</h2>
+  <div class="flow">
+    <div class="step"><div class="n">5</div><b>บันทึกการสอน</b><p>เลือกสัปดาห์ กรอกหัวข้อ แนบไฟล์หลักฐาน (≤ 4MB)</p></div>
+    <div class="arrow">➜</div>
+    <div class="step ai"><div class="n">6</div><b>AI จับคู่ CLO/PLO</b><p>กด “บันทึกและให้ AI ประมวลผล” ได้ผลเป็น <u>ร่าง</u> (เส้นประ)</p></div>
+    <div class="arrow">➜</div>
+    <div class="step"><div class="n">7</div><b>อาจารย์ตรวจและยืนยัน</b><p>กด <u>ยืนยัน / แก้ไข / ปฏิเสธ</u> ทีละรายการ หรือ “ยืนยันทั้งหมด”</p></div>
+    <div class="arrow">➜</div>
+    <div class="step"><div class="n">8</div><b>ดูผลและออกเอกสาร</b><p>% ความสอดคล้อง · แผนที่ CLO×สัปดาห์ · ดาวน์โหลด Word</p></div>
+  </div>
+  <div class="side">
+    <div class="fix"><b>AI ไม่ตอบ?</b> กด “ให้ AI ประมวลผลอีกครั้ง” ที่หน้าตรวจผล</div>
+    <div class="fix"><b>บันทึกผิด?</b> รายวิชา → “ดู/แก้ไขบันทึกที่ผ่านมา” → แก้ไข หรือ ลบ</div>
+    <div class="info"><b>นับเฉพาะผลที่ “ยืนยันแล้ว”</b> เข้า % ความสอดคล้อง</div>
+  </div>
+</section>
+
+<section class="lane adm">
+  <h2><span>ผู้บริหารหลักสูตร</span> งานของผู้ดูแลหลักสูตร (ตรวจสอบและกำกับภาพรวม)</h2>
+  <div class="flow">
+    <div class="step a"><div class="n">A</div><b>ล็อกอิน</b><p>บัญชีสร้างโดยผู้ดูแลระบบเท่านั้น (ไม่มีหน้าสมัคร)</p></div>
+    <div class="arrow">➜</div>
+    <div class="step a"><div class="n">B</div><b>อนุมัติบัญชีอาจารย์</b><p>“จัดการบัญชีผู้ใช้” → อนุมัติ / ปฏิเสธ (เหตุผลไม่บังคับ)</p></div>
+    <div class="arrow">➜</div>
+    <div class="step a"><div class="n">C</div><b>จัดการ PLO</b><p>แดชบอร์ด → “จัดการ PLO” เพิ่ม/แก้ PLO ของหลักสูตร (ต้องมีก่อนอาจารย์ผูก CLO)</p></div>
+    <div class="arrow">➜</div>
+    <div class="step a"><div class="n">D</div><b>มอบหมายผู้สอน</b><p>รายวิชา → ใส่ UID อาจารย์ → “บันทึกผู้สอน”</p></div>
+    <div class="arrow">➜</div>
+    <div class="step a"><div class="n">E</div><b>ติดตามแดชบอร์ด</b><p>เลือกหลักสูตร กรองภาคเรียน/ปี ดู % รวม รายวิชา ระดับ PLO</p></div>
+    <div class="arrow">➜</div>
+    <div class="step a ai"><div class="n">F</div><b>AI สรุป + ออกเอกสาร</b><p>“ให้ AI สรุปภาพรวมหลักสูตร” (ร่างให้ตรวจ) · ดาวน์โหลดเอกสาร AUN-QA</p></div>
+  </div>
+  <div class="side">
+    <div class="info"><b>สอนเองด้วย?</b> สถานะบัญชี → “ดูในมุมมองอาจารย์ผู้สอน” แล้วทำตามขั้นตอน 3–8 ด้านบน (สลับกลับได้)</div>
+    <div class="info"><b>เห็นเฉพาะหลักสูตรที่ได้รับมอบหมาย</b> · อนุมัติบัญชีของตนเองไม่ได้</div>
+  </div>
+</section>
+
+<footer>
+  <div class="key">
+    <span><i class="s" style="background:var(--greent);border:2px solid var(--green)"></i>อาจารย์ผู้สอน</span>
+    <span><i class="s" style="background:#E9EDF1;border:2px solid #6E7B8B"></i>ผู้บริหารหลักสูตร</span>
+    <span><i class="s" style="background:var(--draftt);border:2px dashed var(--draft)"></i>AI เสนอ (ร่าง ยังไม่นับผล)</span>
+    <span><i class="s" style="background:var(--gapt);border:2px solid var(--gap)"></i>แก้ปัญหา</span>
+  </div>
+  <div>สัปดาห์ที่ 9 และ 17 เป็นสัปดาห์สอบ ไม่ต้องบันทึกการสอน · ลืมรหัสผ่าน ติดต่อผู้ดูแลระบบ</div>
+</footer>
+</div>
+</body>
+</html>
