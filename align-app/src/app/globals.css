@@ -58,8 +58,13 @@
   --text-caption: 0.75rem;
   --text-caption--line-height: 1rem;
 
-  --font-sans: var(--font-plex-thai), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-latin), var(--font-sarabun), ui-sans-serif, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+/* TH Sarabun New runs visually smaller than Latin UI fonts — scale rem-based sizes up. */
+html {
+  font-size: 112.5%;
 }
 
 body {
