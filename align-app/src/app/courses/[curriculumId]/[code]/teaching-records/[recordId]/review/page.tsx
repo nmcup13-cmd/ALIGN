@@ -181,7 +181,9 @@ export default async function ReviewPage({
         <InfoNote>ผลจับคู่จะถูกใช้เป็นข้อมูลจริง (นับใน % ความสอดคล้อง) เฉพาะรายการที่ยืนยันแล้วเท่านั้น</InfoNote>
       </div>
 
-      <div className="mt-8">
+      <div className="mt-8 flex flex-wrap gap-4">
+        <TextLink href={`/courses/${curriculumId}/${code}/teaching-records/${recordId}/edit`}>แก้ไขบันทึกนี้</TextLink>
+        <TextLink href={`/courses/${curriculumId}/${code}/teaching-records`}>รายการบันทึกการสอนทั้งหมด</TextLink>
         <TextLink href="/courses">&larr; กลับ</TextLink>
       </div>
     </PageShell>

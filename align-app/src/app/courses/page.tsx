@@ -84,6 +84,14 @@ export default async function CoursesPage() {
                       </Link>
                     )}
 
+                    {user.effectiveRole === "instructor" && c.instructor_id === user.uid && c.clo_plo_ready && (
+                      <Link href={`/courses/${c.curriculum_id}/${c.id}/teaching-records`}>
+                        <Button variant="secondary" className="px-3 py-1">
+                          ดู/แก้ไขบันทึกที่ผ่านมา
+                        </Button>
+                      </Link>
+                    )}
+
                     {user.effectiveRole === "program_admin" && (
                       <form action={updateCourseInstructor} className="flex items-center gap-2">
                         <input type="hidden" name="curriculum_id" value={c.curriculum_id} />

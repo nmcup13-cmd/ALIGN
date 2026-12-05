@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { FieldValue } from "firebase-admin/firestore";
 import { put } from "@vercel/blob";
 import { adminDb } from "@/lib/firebase/admin";
@@ -167,6 +168,99 @@ export async function checkExistingRecordForWeek(
   const doc = snap.docs[0];
   const data = doc.data() as { topic: string; taught_at: string };
   return { id: doc.id, topic: data.topic, taughtAt: data.taught_at };
+}
+
+// Edit an existing teaching record (owner only): fields, add/remove evidence files, optionally
+// re-run AI. Evidence is soft-deleted (history kept). Re-running AI creates NEW ai_match_results
+// (old ones stay as history, same as the review page's retry) — which must be confirmed again.
+export async function updateTeachingRecord(formData: FormData) {
+  const user = await requireApprovedUser(["instructor"]);
+  const curriculumId = String(formData.get("curriculum_id") ?? "").trim();
+  const code = String(formData.get("code") ?? "").trim();
+  const recordId = String(formData.get("record_id") ?? "").trim();
+  const course = await loadCourse(curriculumId, code);
+  if (course.instructor_id !== user.uid) throw new Error("ไม่มีสิทธิ์แก้ไขบันทึกการสอนของวิชานี้");
+
+  const recordRef = adminDb.collection("teaching_records").doc(recordId);
+  const recordSnap = await recordRef.get();
+  const record = recordSnap.data() as { course_id: string; curriculum_id: string; is_deleted: boolean } | undefined;
+  if (!record || record.course_id !== code || record.curriculum_id !== curriculumId || record.is_deleted) {
+    throw new Error("ไม่พบบันทึกการสอนนี้");
+  }
+
+  const weekNo = Number(formData.get("week_no"));
+  const taughtAt = String(formData.get("taught_at") ?? "");
+  const topic = String(formData.get("topic") ?? "").trim();
+  const semester = String(formData.get("semester") ?? "").trim();
+  const academicYear = Number(formData.get("academic_year"));
+  if (!topic) throw new Error("กรุณาระบุหัวข้อการสอน");
+  if (!Number.isInteger(weekNo) || weekNo < 1 || weekNo > TOTAL_WEEKS) throw new Error("สัปดาห์ที่สอนไม่ถูกต้อง");
+  if (isExamWeek(weekNo)) throw new Error(`สัปดาห์ที่ ${weekNo} เป็นสัปดาห์${EXAM_WEEKS[weekNo]} ไม่มีการบันทึกการสอน`);
+
+  const newFiles = formData.getAll("evidence_files").filter((f): f is File => f instanceof File && f.size > 0);
+  for (const file of newFiles) {
+    if (file.size > MAX_EVIDENCE_FILE_BYTES) throw new Error(`ไฟล์ ${file.name} มีขนาดเกิน 4MB`);
+  }
+
+  await recordRef.update({
+    topic,
+    week_no: weekNo,
+    taught_at: taughtAt,
+    semester,
+    academic_year: academicYear,
+    updated_at: FieldValue.serverTimestamp(),
+  });
+
+  for (const evidenceId of formData.getAll("remove_evidence").map(String)) {
+    const evRef = adminDb.collection("evidence").doc(evidenceId);
+    const ev = await evRef.get();
+    if (ev.exists && (ev.data() as { teaching_record_id: string }).teaching_record_id === recordId) {
+      await evRef.update({ is_deleted: true, deleted_at: FieldValue.serverTimestamp() });
+    }
+  }
+
+  for (const file of newFiles) {
+    const pathname = `evidence/${curriculumId}/${code}/${recordId}/${Date.now()}-${file.name}`;
+    const blob = await put(pathname, file, { access: "private" });
+    const evidenceRef = adminDb.collection("evidence").doc();
+    await evidenceRef.create({
+      evidence_id: evidenceRef.id,
+      teaching_record_id: recordId,
+      course_id: code,
+      curriculum_id: curriculumId,
+      file_name: file.name,
+      blob_pathname: blob.pathname,
+      content_type: blob.contentType ?? file.type ?? null,
+      uploaded_by: user.uid,
+      created_at: FieldValue.serverTimestamp(),
+      is_deleted: false,
+    });
+  }
+
+  if (formData.get("rerun_ai") === "on") {
+    await runAiMatch(recordId); // never throws; failures are logged and retryable on the review page
+  }
+
+  revalidatePath(`/courses/${curriculumId}/${code}/teaching-records`);
+  redirect(`/courses/${curriculumId}/${code}/teaching-records/${recordId}/review`);
+}
+
+// Soft delete (same as the "replace" path in createTeachingRecord): excluded from coverage /
+// frequency aggregation, history kept.
+export async function deleteTeachingRecord(formData: FormData) {
+  const user = await requireApprovedUser(["instructor"]);
+  const curriculumId = String(formData.get("curriculum_id") ?? "").trim();
+  const code = String(formData.get("code") ?? "").trim();
+  const recordId = String(formData.get("record_id") ?? "").trim();
+  const course = await loadCourse(curriculumId, code);
+  if (course.instructor_id !== user.uid) throw new Error("ไม่มีสิทธิ์ลบบันทึกการสอนของวิชานี้");
+
+  const recordRef = adminDb.collection("teaching_records").doc(recordId);
+  const snap = await recordRef.get();
+  if (!snap.exists || (snap.data() as { course_id: string }).course_id !== code) throw new Error("ไม่พบบันทึกการสอนนี้");
+  await recordRef.update({ is_deleted: true, deleted_at: FieldValue.serverTimestamp() });
+
+  revalidatePath(`/courses/${curriculumId}/${code}/teaching-records`);
 }
 
 export async function createTeachingRecord(formData: FormData, replaceRecordId?: string) {
