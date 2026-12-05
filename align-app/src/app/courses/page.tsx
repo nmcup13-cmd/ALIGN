@@ -32,6 +32,17 @@ export default async function CoursesPage() {
     .filter((c) => user.effectiveRole === "program_admin" || c.instructor_id === user.uid)
     .sort((a, b) => a.code.localeCompare(b.code));
 
+  // Show the instructor's real name (users/{uid}.name), not the raw UID.
+  const instructorIds = [...new Set(courses.map((c) => c.instructor_id))];
+  const nameByUid = new Map<string, string>();
+  if (instructorIds.length > 0) {
+    const userDocs = await adminDb.getAll(...instructorIds.map((id) => adminDb.collection("users").doc(id)));
+    for (const doc of userDocs) {
+      const data = doc.exists ? (doc.data() as { name?: string }) : undefined;
+      if (data?.name) nameByUid.set(doc.id, data.name);
+    }
+  }
+
   return (
     <PageShell width="lg">
       <div className="flex items-center justify-between gap-4">
@@ -60,7 +71,11 @@ export default async function CoursesPage() {
 
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-body-sm text-text-secondary">
                     <span>
-                      ผู้สอน: <span className="font-mono text-text-primary">{c.instructor_id}</span>
+                      ผู้สอน:{" "}
+                      <span className="text-text-primary">{nameByUid.get(c.instructor_id) ?? "(ไม่พบชื่อผู้สอน)"}</span>
+                      {user.effectiveRole === "program_admin" && (
+                        <span className="ml-2 font-mono text-caption text-text-disabled">UID: {c.instructor_id}</span>
+                      )}
                     </span>
                     <span className={c.clo_plo_ready ? "text-status-confirmed" : "text-status-gap"}>
                       {c.clo_plo_ready ? "ผูก CLO–PLO แล้ว" : "ยังไม่ได้ผูก CLO–PLO"}
