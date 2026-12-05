@@ -64,7 +64,7 @@
 
 /* TH Sarabun New runs visually smaller than Latin UI fonts — scale rem-based sizes up. */
 html {
-  font-size: 112.5%;
+  font-size: 125%;
 }
 
 body {

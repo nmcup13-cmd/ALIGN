@@ -22,16 +22,16 @@ export default function Home() {
   return (
     <main className="flex-1">
       {/* Hero */}
-      <section className="mx-auto w-full max-w-5xl px-5 pb-16 pt-16 sm:pt-28">
+      <section className="mx-auto w-full max-w-6xl px-5 pb-16 pt-12 sm:pt-20">
         <p className="inline-flex items-center gap-2 rounded-full border border-border-default bg-bg-surface px-3 py-1 text-caption text-text-secondary">
           <span className="h-2 w-2 rounded-full bg-primary-green" />
           CLO/PLO Alignment Tracker
         </p>
 
-        <h1 className="mt-6 text-[2.5rem] font-semibold leading-[1.08] tracking-tight text-text-primary sm:text-[4.5rem]">
+        <h1 className="mt-6 text-[2.5rem] font-semibold leading-[1.08] tracking-tight text-text-primary sm:text-[5.5rem]">
           ALIGN
         </h1>
-        <p className="mt-2 max-w-3xl text-[1.75rem] font-medium leading-tight text-text-primary sm:text-[2.75rem]">
+        <p className="mt-2 max-w-3xl text-[1.75rem] font-medium leading-tight text-text-primary sm:text-[3.25rem]">
           Turn messy paperwork into{" "}
           <span className="text-primary-green underline decoration-status-draft decoration-4 underline-offset-8">
             clear, verifiable results.
@@ -57,7 +57,7 @@ export default function Home() {
       </section>
 
       {/* Legend: design language of the product */}
-      <section className="mx-auto w-full max-w-5xl px-5">
+      <section className="mx-auto w-full max-w-6xl px-5">
         <div className="grid gap-3 sm:grid-cols-3">
           {PRINCIPLES.map((p) => (
             <div key={p.k} className="flex items-center gap-4 rounded-lg border border-border-default bg-bg-surface/90 p-5">
@@ -72,7 +72,7 @@ export default function Home() {
       </section>
 
       {/* How it works */}
-      <section className="mx-auto w-full max-w-5xl px-5 py-20">
+      <section className="mx-auto w-full max-w-6xl px-5 py-14">
         <p className="text-caption font-medium uppercase tracking-widest text-text-secondary">How it works</p>
         <h2 className="mt-2 text-[1.75rem] font-semibold leading-tight text-text-primary sm:text-[2.25rem]">
           จากเอกสารที่กระจัดกระจาย สู่ผลที่ตรวจสอบได้
@@ -98,7 +98,7 @@ export default function Home() {
       </section>
 
       {/* Closing CTA */}
-      <section className="mx-auto w-full max-w-5xl px-5 pb-20">
+      <section className="mx-auto w-full max-w-6xl px-5 pb-14">
         <div className="flex flex-col items-start justify-between gap-6 rounded-xl border border-border-default bg-primary-green-tint p-8 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-h2 font-semibold text-text-primary">พร้อมเริ่มใช้งานแล้วหรือยัง</h2>
@@ -115,7 +115,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="mx-auto w-full max-w-5xl border-t border-border-default px-5 py-8 text-caption text-text-secondary">
+      <footer className="mx-auto w-full max-w-6xl border-t border-border-default px-5 py-8 text-caption text-text-secondary">
         ALIGN · หลักสูตรการสื่อสารสื่อใหม่ คณะบริหารธุรกิจและนิเทศศาสตร์ มหาวิทยาลัยพะเยา
       </footer>
     </main>

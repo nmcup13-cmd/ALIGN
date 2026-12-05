@@ -13,7 +13,7 @@ export function PageShell({
   children: ReactNode;
   width?: "sm" | "md" | "lg";
 }) {
-  const maxWidth = { sm: "max-w-md", md: "max-w-2xl", lg: "max-w-3xl" }[width];
+  const maxWidth = { sm: "max-w-md", md: "max-w-2xl", lg: "max-w-4xl" }[width];
   return <main className={`${maxWidth} mx-auto w-full px-4 py-10 sm:py-16`}>{children}</main>;
 }
 
