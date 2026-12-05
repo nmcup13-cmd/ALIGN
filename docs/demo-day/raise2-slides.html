@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALIGN — RAISE-2 Demo Day</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F2EA;--surface:#FDFBF7;--sunken:#EFE9DD;--line:#E2D9C8;--text:#2B2620;--sub:#6B6255;--green:#5B6E4F;--greent:#E8ECE2;--draft:#B8863C;--draftt:#F3E6CE;--gap:#A65D45;--gapt:#F5E3DC}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#2B2620;font-family:'IBM Plex Sans Thai Looped','Noto Sans Thai',system-ui,sans-serif;color:var(--text)}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.deck{flex:none;width:1280px;height:720px;position:relative;transform-origin:center;background:var(--bg);overflow:hidden}
+.slide{position:absolute;inset:0;padding:72px 96px;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.slide.on{opacity:1;pointer-events:auto}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:18px;color:var(--green);letter-spacing:.08em;margin-bottom:20px}
+h1{font-size:120px;font-weight:600;letter-spacing:.04em;line-height:1}
+h2{font-size:54px;font-weight:600;line-height:1.25;margin-bottom:32px}
+p,li{font-size:30px;line-height:1.55;color:var(--sub)}
+.big{font-size:38px;color:var(--text)}
+b{color:var(--text);font-weight:600}
+.row{display:flex;gap:28px;align-items:stretch}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:28px 30px;flex:1}
+.card h3{font-size:30px;margin-bottom:10px}
+.card p{font-size:24px}
+.num{font-family:'IBM Plex Mono',monospace;font-size:64px;font-weight:500;color:var(--green)}
+.draft{border:3px dashed var(--draft);background:var(--draftt)}
+.conf{border:3px solid var(--green);background:var(--greent)}
+.gap{border:3px solid var(--gap);background:var(--gapt)}
+.pill{display:inline-block;font-size:22px;padding:4px 16px;border-radius:999px;background:var(--green);color:#fff;margin-bottom:10px}
+.pill.d{background:var(--draft)}
+.arrow{align-self:center;font-size:44px;color:var(--sub)}
+.foot{position:absolute;left:96px;bottom:32px;font-size:18px;color:var(--sub);font-family:'IBM Plex Mono',monospace}
+.ph{background:var(--draftt);border:2px dashed var(--draft);border-radius:12px;padding:6px 14px;color:#7a5a22;font-size:26px}
+/* motion */
+.slide.on .a{animation:up .7s both}
+.slide.on .a1{animation-delay:.1s}.slide.on .a2{animation-delay:.3s}.slide.on .a3{animation-delay:.5s}.slide.on .a4{animation-delay:.7s}.slide.on .a5{animation-delay:.9s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.slide.on .bar>i{animation:grow 1.2s .6s both}
+.bar{height:18px;background:var(--sunken);border-radius:9px;overflow:hidden;margin-top:14px}
+.bar>i{display:block;height:100%;background:var(--green);width:var(--w);border-radius:9px}
+@keyframes grow{from{width:0}}
+.slide.on .morph{animation:morph 1s 1.4s both}
+@keyframes morph{from{border:3px dashed var(--draft);background:var(--draftt)}to{border:3px solid var(--green);background:var(--greent)}}
+#hint{position:fixed;right:16px;bottom:10px;color:#8a8070;font-size:14px}
+</style>
+</head>
+<body>
+<div id="stage"><div class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide on">
+  <div class="tag a">RAISE-2 · DEMO DAY</div>
+  <h1 class="a a1">ALIGN</h1>
+  <p class="big a a2" style="margin-top:24px">รู้ก่อนสิ้นเทอมว่า CLO ไหนยังไม่มีหลักฐาน</p>
+  <p class="a a3" style="margin-top:12px">ระบบติดตามความสอดคล้อง CLO/PLO ด้วย AI ที่อาจารย์ยืนยันเสมอ</p>
+  <div class="foot">[ใส่: ชื่อทีม / ชื่อผู้นำเสนอ] · align-app-sage.vercel.app</div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="tag a">01 · ปัญหา</div>
+  <h2 class="a a1">ปลายภาคถึงรู้ว่า<br>สอนไม่ครบ CLO</h2>
+  <div class="row">
+    <div class="card gap a a2"><h3>จับคู่ด้วยมือ</h3><p>ย้อนหา CLO ↔ PLO ใช้เวลาเป็นวัน</p></div>
+    <div class="card gap a a3"><h3>หลักฐานกระจัดกระจาย</h3><p>ชิ้นงานอยู่หลายที่ หาไม่เจอตอนประกัน</p></div>
+    <div class="card gap a a4"><h3>รู้ช้าเกินแก้</h3><p>ช่องว่างโผล่ตอนใกล้สอบ</p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="tag a">02 · Design Thinking</div>
+  <h2 class="a a1">เราเปลี่ยนจาก “ติ๊กเอง”<br>เป็น “AI เสนอ อาจารย์ยืนยัน”</h2>
+  <div class="row">
+    <div class="card a a2"><h3>ฟัง</h3><p class="ph">[ใส่: คุยกับใคร กี่คน ได้ insight อะไร]</p></div>
+    <div class="card a a3"><h3>ต้นแบบ</h3><p>หน้าจอ 17 หน้า (อาจารย์ 11 · ผู้บริหาร 6) ก่อนเขียนโค้ด</p></div>
+    <div class="card a a4"><h3>ทดสอบ</h3><p>รันจริง 2 รอบ + เจอบั๊กบน production แล้วแก้</p></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="tag a">03 · โชว์ระบบจริง</div>
+  <h2 class="a a1">4 ขั้นตอน ไม่ถึงนาที</h2>
+  <div class="row">
+    <div class="card a a2"><div class="num">1</div><h3>บันทึกการสอน</h3><p>หัวข้อ + แนบไฟล์</p></div>
+    <div class="arrow a a2">→</div>
+    <div class="card a a3"><div class="num">2</div><h3>AI จับคู่</h3><p>CLO + % + เหตุผล</p></div>
+    <div class="arrow a a3">→</div>
+    <div class="card a a4"><div class="num">3</div><h3>อาจารย์ยืนยัน</h3><p>ยืนยัน / แก้ / ปฏิเสธ</p></div>
+    <div class="arrow a a4">→</div>
+    <div class="card a a5"><div class="num">4</div><h3>ออก Word</h3><p>หลักฐานทั้งวิชา/หลักสูตร</p></div>
+  </div>
+  <div class="foot">LIVE · align-app-sage.vercel.app</div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="tag a">04 · AI อย่างรับผิดชอบ</div>
+  <h2 class="a a1">AI เป็นแค่ “ร่าง”<br>จนกว่าอาจารย์จะกดยืนยัน</h2>
+  <div class="row" style="align-items:center">
+    <div class="card draft morph a a2" style="max-width:520px">
+      <span class="pill d a">ร่างจาก AI</span>
+      <h3>CLO 3 — จับคู่ได้</h3>
+      <p>ความมั่นใจ 74%</p>
+      <div class="bar"><i style="--w:74%"></i></div>
+    </div>
+    <div class="arrow a a3">→</div>
+    <p class="a a4" style="flex:1">เส้นประ = ยังไม่ยืนยัน<br>เส้นทึบ = อาจารย์รับรองแล้ว<br><b>ยืนยันเฉพาะรายการที่กด</b></p>
+  </div>
+  <div class="foot">ตัวเลขเป็นตัวอย่างประกอบภาพ</div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="tag a">05 · คุณภาพ & ความปลอดภัย</div>
+  <h2 class="a a1">ทดสอบจริง ไม่ใช่แค่อ่านโค้ด</h2>
+  <div class="row">
+    <div class="card conf a a2"><div class="num">5/5</div><h3>เคสหลักผ่าน</h3><p>Playwright ทั้ง 2 รอบ</p></div>
+    <div class="card conf a a3"><div class="num">403</div><h3>ข้ามบัญชีไม่ได้</h3><p>เปิดไฟล์คนอื่นผ่าน URL ตรงๆ ถูกปฏิเสธ</p></div>
+    <div class="card gap a a4"><div class="num" style="color:var(--gap)">1</div><h3>บั๊กจริงบน production</h3><p>AI ไม่ทำงานเพราะลืมตั้ง env — แก้ก่อนส่ง</p></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="tag a">06 · ผลกระทบ & ก้าวต่อไป</div>
+  <h2 class="a a1">จากหลักฐานรายภาค<br>เป็นหลักฐานรายสัปดาห์</h2>
+  <div class="row">
+    <div class="card a a2"><h3>ตอนนี้</h3><p>2 หลักสูตร (2565/2570) · 2 บทบาท · ใช้งานได้จริง</p></div>
+    <div class="card a a3"><h3>ถัดไป</h3><p>AI วิเคราะห์ gap เทียบ syllabus แบบมีโครงสร้าง · แนบ syllabus ทางการ</p></div>
+    <div class="card a a4"><h3>ผลที่คาด</h3><p class="ph">[ใส่: เวลาที่ประหยัดได้]</p></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" style="align-items:center;text-align:center">
+  <h1 class="a" style="font-size:96px">ลองใช้ได้เลย</h1>
+  <p class="big a a1" style="margin-top:28px">align-app-sage.vercel.app</p>
+  <p class="a a2" style="margin-top:12px">ขอบคุณครับ/ค่ะ · ยินดีตอบคำถาม</p>
+</section>
+
+</div></div>
+<div id="hint">← → เปลี่ยนสไลด์ · F เต็มจอ</div>
+<script>
+const s=[...document.querySelectorAll('.slide')],d=document.getElementById('deck');let i=0;
+function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((e,k)=>e.classList.toggle('on',k===i));location.hash=i+1}
+function fit(){d.style.transform='scale('+Math.min(innerWidth/1280,innerHeight/720)+')'}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='f')document.documentElement.requestFullscreen?.()});
+addEventListener('click',e=>go(e.clientX>innerWidth/2?i+1:i-1));
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

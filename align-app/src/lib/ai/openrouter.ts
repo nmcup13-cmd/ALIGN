@@ -52,7 +52,7 @@ export class AiMatchError extends Error {}
 
 // Low-level call: sends one prompt, demands JSON-object output, returns it parsed but
 // otherwise unvalidated — each caller below validates the shape it actually expects.
-async function callOpenRouterJson(prompt: string): Promise<unknown> {
+async function callOpenRouterJson(prompt: string, timeoutMs: number = REQUEST_TIMEOUT_MS): Promise<unknown> {
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) {
     throw new AiMatchError("ยังไม่ได้ตั้งค่า OPENROUTER_API_KEY");
@@ -76,7 +76,7 @@ async function callOpenRouterJson(prompt: string): Promise<unknown> {
         temperature: 0,
       }),
       // Callers (Server Actions) must never hang indefinitely if OpenRouter is slow/unreachable.
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (err) {
     if (err instanceof Error && err.name === "TimeoutError") {
@@ -100,6 +100,40 @@ async function callOpenRouterJson(prompt: string): Promise<unknown> {
   } catch {
     throw new AiMatchError("AI ตอบกลับไม่ใช่ JSON ที่ถูกต้อง");
   }
+}
+
+// Extracts the weekly teaching plan from the text of an official Course Syllabus file (faculty
+// "Course Specification and Syllabus" form, section "แผนการเรียนและเนื้อหาการสอน"). The syllabus
+// is course-planning text (no student data). The result is only ever a DRAFT shown to the
+// instructor for review — never saved automatically.
+export async function extractSyllabusWeeks(
+  fileText: string,
+  examWeeks: number[],
+  totalWeeks: number,
+): Promise<SyllabusWeek[]> {
+  const prompt = `คุณคือผู้ช่วยอ่านเอกสาร Course Syllabus ของมหาวิทยาลัย ข้อความด้านล่างสกัดมาจากไฟล์ (อาจมีสระ/วรรณยุกต์ไทยแยกตัวหรือคำเพี้ยนจากการแปลง PDF ให้เรียบเรียงให้อ่านเป็นภาษาไทยที่ถูกต้อง)
+งาน: หาตาราง "แผนการเรียนและเนื้อหาการสอน" แล้วสรุป "หัวข้อที่สอน" ของแต่ละสัปดาห์ (1-${totalWeeks})
+กติกา:
+- ถ้าแถวระบุช่วงสัปดาห์ เช่น 2-4 ให้ใส่หัวข้อเดียวกันให้ทุกสัปดาห์ในช่วงนั้น
+- ข้ามสัปดาห์สอบ (สัปดาห์ ${examWeeks.join(", ")}) และแถวที่เป็นการสอบ
+- หัวข้อให้สั้น กระชับ (ไม่เกิน 150 ตัวอักษร) รวมหัวข้อย่อยในสัปดาห์เดียวกันเป็นบรรทัดเดียวคั่นด้วย " · "
+- ห้ามแต่งหัวข้อที่ไม่มีในเอกสาร ถ้าสัปดาห์ไหนไม่พบให้ข้ามไป
+ตอบเป็น JSON เท่านั้นรูปแบบ {"weeks":[{"week_no":1,"topic":"..."}]}
+
+--- ข้อความจากไฟล์ ---
+${fileText.slice(0, 30000)}`;
+
+  const parsed = (await callOpenRouterJson(prompt, 60_000)) as { weeks?: unknown };
+  if (!Array.isArray(parsed.weeks)) throw new AiMatchError("รูปแบบผลลัพธ์จาก AI ไม่ถูกต้อง (ไม่มี weeks)");
+
+  const byWeek = new Map<number, string>();
+  for (const w of parsed.weeks as { week_no?: unknown; topic?: unknown }[]) {
+    const n = Number(w.week_no);
+    const topic = typeof w.topic === "string" ? w.topic.trim() : "";
+    if (!Number.isInteger(n) || n < 1 || n > totalWeeks || examWeeks.includes(n) || !topic) continue;
+    if (!byWeek.has(n)) byWeek.set(n, topic.slice(0, 300));
+  }
+  return [...byWeek.entries()].sort((a, b) => a[0] - b[0]).map(([week_no, topic]) => ({ week_no, topic }));
 }
 
 // Step-2 (summarize) of the runAiMatch agent pipeline (.../teaching-records/actions.ts):

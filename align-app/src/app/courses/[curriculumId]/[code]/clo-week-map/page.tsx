@@ -6,7 +6,7 @@ import { CurriculumTag, EmptyState, PageShell, PageTitle, TextLink } from "@/com
 
 export const dynamic = "force-dynamic";
 
-const WEEKS = Array.from({ length: 15 }, (_, i) => i + 1);
+import { WEEKS, EXAM_WEEKS } from "@/lib/weeks";
 
 export default async function CloWeekMapPage({
   params,
@@ -108,6 +108,7 @@ export default async function CloWeekMapPage({
                       className="border border-border-default px-2 py-1.5 text-center text-caption text-text-secondary"
                     >
                       {w}
+                      {EXAM_WEEKS[w] && <div className="font-normal">{w === 9 ? "สอบกลาง" : "สอบปลาย"}</div>}
                     </th>
                   ))}
                   <th className="border border-border-default px-2 py-1.5 text-center text-caption text-text-secondary">
@@ -128,7 +129,10 @@ export default async function CloWeekMapPage({
                     {WEEKS.map((w) => {
                       const n = clo.counts.get(w) ?? 0;
                       return (
-                        <td key={w} className="border border-border-default px-2 py-1.5 text-center text-text-primary">
+                        <td
+                          key={w}
+                          className={`border border-border-default px-2 py-1.5 text-center text-text-primary ${EXAM_WEEKS[w] ? "bg-bg-surface-sunken" : ""}`}
+                        >
                           {n === 0 ? <span className="text-text-disabled">—</span> : n}
                         </td>
                       );

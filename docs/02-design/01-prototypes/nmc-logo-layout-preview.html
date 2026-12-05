@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALIGN × NMC — ตัวอย่างโลโก้ + เลย์เอาต์ Desktop / Mobile</title>
+<style>
+:root{--bg:#F6F2EA;--surface:#FDFBF7;--sunken:#EFE9DD;--line:#E2D9C8;--text:#2B2620;--sub:#6B6255;--green:#5B6E4F;--greent:#E8ECE2;--draft:#B8863C;--draftt:#F3E6CE;--gap:#A65D45;--gapt:#F5E3DC}
+*{box-sizing:border-box;margin:0}
+body{font-family:'IBM Plex Sans Thai Looped','Noto Sans Thai',system-ui,sans-serif;background:#d9d2c4;color:var(--text);min-height:100vh;padding:20px}
+.pick{display:flex;gap:10px;justify-content:center;margin-bottom:18px}
+.pick button{font:inherit;padding:10px 22px;border-radius:999px;border:2px solid var(--green);background:var(--surface);color:var(--green);cursor:pointer;font-weight:600}
+.pick button.on{background:var(--green);color:#fff}
+.note{text-align:center;font-size:14px;color:var(--sub);margin-bottom:16px}
+.frame{margin:0 auto;background:var(--bg);border:1px solid var(--line);box-shadow:0 8px 30px #0003;overflow:hidden;position:relative}
+.frame.desktop{width:min(1100px,100%);height:620px;border-radius:12px;display:flex}
+.frame.mobile{width:375px;height:700px;border-radius:32px;border:8px solid #2B2620;display:flex;flex-direction:column}
+/* logo with fallback */
+.logo{display:block;object-fit:contain;background:#fff;border-radius:50%}
+.logo-fallback{display:none;align-items:center;justify-content:center;border-radius:50%;background:var(--greent);color:var(--green);font-weight:700;font-family:monospace}
+/* desktop */
+.side{width:240px;background:var(--surface);border-right:1px solid var(--line);padding:24px 18px;display:flex;flex-direction:column;gap:6px}
+.side .brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin-bottom:18px}
+.side .logo,.side .logo-fallback{width:120px;height:120px;font-size:34px}
+.brand b{font-size:15px}.brand small{color:var(--sub);font-size:12px}
+.nav a{display:block;padding:10px 14px;border-radius:8px;font-size:15px;color:var(--sub)}
+.nav a.on{background:var(--greent);color:var(--green);font-weight:600}
+.main,.mmain{flex:1;position:relative;overflow:hidden}
+.scroll{position:relative;z-index:1;height:100%;overflow:auto;padding:28px 32px}
+.mmain .scroll{padding:16px}
+/* faint NMC logo watermark: fades from bottom-left toward the right/top */
+/* bird-only transparent PNG (no ring / no arc text), anchored bottom-left, fading out toward the right */
+.bgmark{position:absolute;inset:0;z-index:0;pointer-events:none;background:url(nmc-logo-bird.png) no-repeat 10px 100%/auto 92%;opacity:.4;
+ -webkit-mask-image:linear-gradient(80deg,#000 0%,#000 25%,transparent 75%);mask-image:linear-gradient(80deg,#000 0%,#000 25%,transparent 75%)}
+.mmain .bgmark{background-size:auto 70%;background-position:-30px 100%;opacity:.38}
+.card{background:rgba(253,251,247,.8)}
+h1{font-size:24px;margin-bottom:4px}.sub{color:var(--sub);font-size:14px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card .n{font-family:monospace;font-size:34px;color:var(--green);font-weight:600}
+.card small{color:var(--sub)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px;gap:8px}
+.badge{font-size:12px;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.b-c{background:var(--green);color:#fff}.b-d{background:var(--draftt);color:#7a5a22;border:1.5px dashed var(--draft)}.b-g{background:var(--gapt);color:var(--gap)}
+/* mobile */
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .logo,.top .logo-fallback{width:40px;height:40px;font-size:13px}
+.top b{font-size:15px;line-height:1.2}.top small{display:block;color:var(--sub);font-size:11px;font-weight:400}
+.mmain .grid{grid-template-columns:1fr 1fr}
+.tabs{display:flex;background:var(--surface);border-top:1px solid var(--line)}
+.tabs a{flex:1;text-align:center;padding:10px 0 12px;font-size:11px;color:var(--sub)}
+.tabs a i{display:block;font-style:normal;font-size:18px}
+.tabs a.on{color:var(--green);font-weight:600}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="pick">
+  <button id="bd" class="on">🖥 Desktop เต็มจอ</button>
+  <button id="bm">📱 มือถือ</button>
+</div>
+<p class="note">เลือกมุมมองด้านบน · วางโลโก้ที่ <code>nmc-logo.jpg</code> ไว้โฟลเดอร์เดียวกับไฟล์นี้ (ถ้ายังไม่มี จะแสดงวงกลม "NMC" แทน) · ตัวเลขเป็นตัวอย่าง</p>
+
+<!-- DESKTOP -->
+<div class="frame desktop" id="desk">
+  <aside class="side">
+    <div class="brand">
+      <img class="logo" src="nmc-logo.jpg" alt="โลโก้สาขา New Media Communication" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="logo-fallback">NMC</div>
+      <b>ALIGN</b><small>สาขา New Media Communication</small>
+    </div>
+    <nav class="nav"><a class="on">แดชบอร์ด</a><a>รายวิชา</a><a>บันทึกการสอน</a><a>แผนที่ CLO × สัปดาห์</a><a>ออกเอกสาร Word</a></nav>
+  </aside>
+  <section class="main"><div class="bgmark"></div><div class="scroll">
+    <h1>ภาพรวมความสอดคล้อง</h1><p class="sub">หลักสูตร 2565 · ภาคปลาย 2568</p>
+    <div class="grid">
+      <div class="card"><small>ความสอดคล้องรวม</small><div class="n">78%</div></div>
+      <div class="card"><small>CLO ที่ยืนยันแล้ว</small><div class="n">3/4</div></div>
+      <div class="card"><small>CLO ไม่มีหลักฐาน</small><div class="n" style="color:var(--gap)">1</div></div>
+    </div>
+    <div class="card">
+      <div class="row" style="border:0"><span>CLO1 อธิบายกระบวนการสร้างสรรค์</span><span class="badge b-c">ยืนยันแล้ว</span></div>
+      <div class="row"><span>CLO3 ใช้เทคโนโลยีดิจิทัลสร้างเสียง</span><span class="badge b-d">ร่างจาก AI 74%</span></div>
+      <div class="row"><span>CLO4 ผสมงานเสียงเป็นผลงานสื่อ</span><span class="badge b-g">ยังไม่มีหลักฐาน</span></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- MOBILE -->
+<div class="frame mobile hide" id="mob">
+  <header class="top">
+    <img class="logo" src="nmc-logo.jpg" alt="โลโก้ NMC" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <div class="logo-fallback">NMC</div>
+    <b>ALIGN<small>New Media Communication</small></b>
+  </header>
+  <section class="mmain"><div class="bgmark"></div><div class="scroll">
+    <h1 style="font-size:20px">ภาพรวม</h1><p class="sub">หลักสูตร 2565 · 2/2568</p>
+    <div class="grid">
+      <div class="card"><small>สอดคล้องรวม</small><div class="n">78%</div></div>
+      <div class="card"><small>CLO ไม่มีหลักฐาน</small><div class="n" style="color:var(--gap)">1</div></div>
+    </div>
+    <div class="card">
+      <div class="row" style="border:0"><span>CLO1</span><span class="badge b-c">ยืนยันแล้ว</span></div>
+      <div class="row"><span>CLO3</span><span class="badge b-d">ร่าง AI 74%</span></div>
+      <div class="row"><span>CLO4</span><span class="badge b-g">ไม่มีหลักฐาน</span></div>
+    </div>
+  </div></section>
+  <nav class="tabs"><a class="on"><i>◧</i>ภาพรวม</a><a><i>▤</i>วิชา</a><a><i>✎</i>บันทึก</a><a><i>▦</i>แผนที่</a></nav>
+</div>
+
+<script>
+const d=document.getElementById('desk'),m=document.getElementById('mob'),bd=document.getElementById('bd'),bm=document.getElementById('bm');
+function set(v){d.classList.toggle('hide',v!=='d');m.classList.toggle('hide',v!=='m');bd.classList.toggle('on',v==='d');bm.classList.toggle('on',v==='m');try{localStorage.setItem('view',v)}catch(e){}}
+bd.onclick=()=>set('d');bm.onclick=()=>set('m');
+let v='d';try{v=localStorage.getItem('view')||(innerWidth<700?'m':'d')}catch(e){}set(v);
+</script>
+</body>
+</html>

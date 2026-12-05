@@ -5,6 +5,7 @@ import { FieldValue } from "firebase-admin/firestore";
 import { put } from "@vercel/blob";
 import { adminDb } from "@/lib/firebase/admin";
 import { requireApprovedUser } from "@/lib/auth/session";
+import { TOTAL_WEEKS, EXAM_WEEKS, isExamWeek } from "@/lib/weeks";
 import { runCloMatchAgent, AiMatchError } from "@/lib/ai/openrouter";
 
 // Server Actions body limit is raised to 4mb in next.config.ts, but Vercel serverless
@@ -188,8 +189,11 @@ export async function createTeachingRecord(formData: FormData, replaceRecordId?:
   const semester = String(formData.get("semester") ?? "").trim();
   const academicYear = Number(formData.get("academic_year"));
 
-  if (!Number.isInteger(weekNo) || weekNo < 1 || weekNo > 15) {
+  if (!Number.isInteger(weekNo) || weekNo < 1 || weekNo > TOTAL_WEEKS) {
     throw new Error("สัปดาห์ที่สอนไม่ถูกต้อง");
+  }
+  if (isExamWeek(weekNo)) {
+    throw new Error(`สัปดาห์ที่ ${weekNo} เป็นสัปดาห์${EXAM_WEEKS[weekNo]} ไม่มีการบันทึกการสอน`);
   }
   if (!taughtAt || taughtAt > new Date().toISOString().slice(0, 10)) {
     throw new Error("วันที่สอนจริงต้องไม่ใช่วันที่ในอนาคต");

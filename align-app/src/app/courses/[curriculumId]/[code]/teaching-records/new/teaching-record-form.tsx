@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Button, Card, ErrorText, Field, Input, Select } from "@/components/ui";
+import { TEACHING_WEEKS } from "@/lib/weeks";
 import { checkExistingRecordForWeek, createTeachingRecord } from "../actions";
 
 const CURRENT_THAI_YEAR = new Date().getFullYear() + 543;
@@ -74,7 +75,7 @@ export function TeachingRecordForm({ curriculumId, code, today }: { curriculumId
         <div className="flex gap-4">
           <Field label="สัปดาห์ที่สอน">
             <Select value={week} onChange={(e) => setWeek(Number(e.target.value))} className="w-32">
-              {Array.from({ length: 15 }, (_, i) => i + 1).map((w) => (
+              {TEACHING_WEEKS.map((w) => (
                 <option key={w} value={w}>
                   สัปดาห์ที่ {w}
                 </option>
