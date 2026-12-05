@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
 import { LogoutButton } from "../logout-button";
-import { setActAsInstructor } from "./actions";
-import { Button, Card, InfoNote, PageShell, PageTitle, StatusBadge, TextLink } from "@/components/ui";
+import { setActAsInstructor, updateMyName } from "./actions";
+import { Button, Card, InfoNote, Input, PageShell, PageTitle, StatusBadge, TextLink } from "@/components/ui";
 
 // GET /auth/me/account-status per align-technical-design.md §3 (E6) — one of only 2
 // authenticated endpoints exempt from the account_status='approved' check, since
@@ -39,6 +39,13 @@ export default async function AccountStatusPage() {
             label={STATUS_LABEL[user.account_status] ?? user.account_status}
           />
         </div>
+
+        <form action={updateMyName} className="flex flex-wrap items-center gap-2 border-t border-border-default pt-4">
+          <Input name="name" defaultValue={user.name} required minLength={2} maxLength={100} className="w-64" aria-label="ชื่อ-นามสกุล" />
+          <Button type="submit" variant="secondary" className="px-3 py-1">
+            บันทึกชื่อ
+          </Button>
+        </form>
 
         {user.role === "program_admin" && user.account_status === "approved" && (
           <form action={setActAsInstructor} className="flex flex-col gap-2 border-t border-border-default pt-4">

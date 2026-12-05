@@ -1,7 +1,19 @@
 "use server";
 
 import { cookies } from "next/headers";
+import { revalidatePath } from "next/cache";
+import { adminDb } from "@/lib/firebase/admin";
 import { getCurrentUser, ACT_AS_COOKIE_NAME, ACT_AS_MAX_AGE_MS } from "@/lib/auth/session";
+
+// Any signed-in user (any account status) may edit only their own display name.
+export async function updateMyName(formData: FormData) {
+  const user = await getCurrentUser();
+  if (!user) throw new Error("กรุณาเข้าสู่ระบบ");
+  const name = String(formData.get("name") ?? "").trim();
+  if (name.length < 2 || name.length > 100) throw new Error("ชื่อต้องยาว 2–100 ตัวอักษร");
+  await adminDb.collection("users").doc(user.uid).update({ name });
+  revalidatePath("/", "layout");
+}
 
 // [DEVIATION FROM SPEC — see the comment on ACT_AS_COOKIE_NAME in src/lib/auth/session.ts]
 // Only a *real* program_admin may switch into instructor view — never the other way
