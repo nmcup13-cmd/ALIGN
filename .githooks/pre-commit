@@ -1,0 +1,24 @@
+#!/bin/sh
+# Blocks a commit if any staged file's content matches a known secret pattern (OpenRouter key,
+# Firebase Admin SDK private key, generic AWS-style access key). This is a safety net *in
+# addition to* .gitignore (which already blocks .env*/serviceAccountKey*.json/etc. by name) —
+# this hook catches a secret pasted into a file that *isn't* one of those ignored patterns
+# (e.g. accidentally hardcoded into a .ts/.mjs/.md file).
+#
+# Setup (once per clone, hooks are not auto-installed by git): git config core.hooksPath .githooks
+
+pattern='sk-or-v1-[a-f0-9]{20,}|-----BEGIN (RSA )?PRIVATE KEY-----|AKIA[0-9A-Z]{16}'
+
+hits=$(git diff --cached --name-only --diff-filter=ACM | while read -r f; do
+  [ -f "$f" ] || continue
+  if git show ":$f" | grep -qE "$pattern"; then
+    echo "$f"
+  fi
+done)
+
+if [ -n "$hits" ]; then
+  echo "pre-commit: possible secret found in staged file(s), commit blocked:" >&2
+  echo "$hits" >&2
+  echo "If this is a false positive, use 'git commit --no-verify' after double-checking." >&2
+  exit 1
+fi

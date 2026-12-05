@@ -58,17 +58,21 @@ export async function computeCourseCoverage(curriculumId: string, code: string, 
   const nonDeletedRecordIds = new Set(filteredRecordDocs.map((d) => d.id));
   const totalTeachingRecordCount = filteredRecordDocs.length;
 
-  const confirmedByClo = new Map<string, number>();
+  // Count DISTINCT teaching records per CLO: re-running AI or re-confirming can create several
+  // confirmed matches for the same (record, CLO), which previously pushed the share above 100%.
+  const confirmedByClo = new Map<string, Set<string>>();
   for (const doc of confirmedMatchesSnap.docs) {
     const { clo_id, teaching_record_id } = doc.data() as { clo_id: string; teaching_record_id: string };
     if (!nonDeletedRecordIds.has(teaching_record_id)) continue; // exclude matches for deleted records
-    confirmedByClo.set(clo_id, (confirmedByClo.get(clo_id) ?? 0) + 1);
+    const set = confirmedByClo.get(clo_id) ?? new Set<string>();
+    set.add(teaching_record_id);
+    confirmedByClo.set(clo_id, set);
   }
 
   const perClo: CloCoverageStat[] = closSnap.docs
     .map((d) => {
       const data = d.data() as { description: string };
-      const matchFrequency = confirmedByClo.get(d.id) ?? 0;
+      const matchFrequency = confirmedByClo.get(d.id)?.size ?? 0;
       return {
         code: d.id,
         description: data.description,
