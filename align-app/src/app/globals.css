@@ -58,13 +58,19 @@
   --text-caption: 0.75rem;
   --text-caption--line-height: 1rem;
 
-  --font-sans: var(--font-latin), var(--font-sarabun), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-sans: var(--font-plex), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-plex), ui-sans-serif, sans-serif;
 }
 
-/* TH Sarabun New runs visually smaller than Latin UI fonts — scale rem-based sizes up. */
+/* Comfortable reading size: 18px base (all rem-based sizes scale from this). */
 html {
-  font-size: 125%;
+  font-size: 112.5%;
+}
+
+/* Aligned digits in KPIs, percentages and codes now that mono is not used. */
+body {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
 }
 
 body {

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/auth/session";
 
 const STEPS = [
   { n: "01", label: "Syllabus", title: "อัปโหลด syllabus", body: "ดึงหัวข้อรายสัปดาห์ CLO และ PLO จากไฟล์ Word ของคณะ ลดการกรอกซ้ำ" },
@@ -18,7 +20,12 @@ const btnPrimary =
 const btnGhost =
   "inline-flex items-center justify-center rounded-md border border-border-strong bg-bg-surface px-6 py-3 text-body font-medium text-text-primary transition hover:border-primary-green hover:text-primary-green";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  // Signed-in users skip the hero and go straight to their dashboard.
+  const user = await getCurrentUser();
+  if (user) redirect("/dashboard");
   return (
     <main className="flex-1">
       {/* Hero */}

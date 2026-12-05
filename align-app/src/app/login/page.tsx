@@ -31,7 +31,8 @@ export default function LoginPage() {
         throw new Error((await res.json()).error ?? "เข้าสู่ระบบไม่สำเร็จ");
       }
 
-      router.push("/account-status");
+      // /dashboard sends pending/rejected accounts on to /account-status by itself.
+      router.push("/dashboard");
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       setError(message.includes("auth/invalid-credential") ? "อีเมลหรือรหัสผ่านไม่ถูกต้อง" : message);
