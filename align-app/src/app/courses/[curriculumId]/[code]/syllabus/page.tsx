@@ -2,7 +2,14 @@ import { redirect, notFound } from "next/navigation";
 import { adminDb } from "@/lib/firebase/admin";
 import { getCurrentUser } from "@/lib/auth/session";
 import { Button, CurriculumTag, Field, InfoNote, Input, PageShell, PageTitle, TextLink } from "@/components/ui";
-import { updateSyllabus, uploadSyllabusFile, extractSyllabusDraft } from "./actions";
+import {
+  updateSyllabus,
+  uploadSyllabusFile,
+  extractSyllabusDraft,
+  extractCloDraft,
+  importCloDraft,
+  discardCloDraft,
+} from "./actions";
 import { WEEKS, EXAM_WEEKS } from "@/lib/weeks";
 
 export const dynamic = "force-dynamic";
@@ -35,6 +42,14 @@ export default async function CourseSyllabusPage({
         draft_content?: { week_no: number; topic: string }[];
         draft_error?: string;
         file_name?: string;
+        clo_draft?: { code: string; description: string; plo_codes: string[] }[];
+        clo_draft_error?: string;
+        clo_import_report?: {
+          created: string[];
+          skipped_existing: string[];
+          missing_plos: string[];
+          mapping_count: number;
+        };
       })
     : {};
   const draft = syllabusData.draft_content;
@@ -95,7 +110,67 @@ export default async function CourseSyllabusPage({
           </form>
         )}
         {syllabusData.draft_error && <p className="mt-3 text-body-sm text-status-gap">{syllabusData.draft_error}</p>}
+
+        {fileName && /\.docx$/i.test(fileName) && (
+          <form action={extractCloDraft} className="mt-3">
+            <input type="hidden" name="curriculum_id" value={curriculumId} />
+            <input type="hidden" name="code" value={code} />
+            <Button type="submit" variant="secondary">
+              ดึง CLO และ PLO จากไฟล์
+            </Button>
+            <span className="ml-3 text-caption text-text-secondary">แสดงตัวอย่างให้ตรวจก่อนนำเข้า (เฉพาะ .docx)</span>
+          </form>
+        )}
+        {syllabusData.clo_draft_error && (
+          <p className="mt-3 text-body-sm text-status-gap">{syllabusData.clo_draft_error}</p>
+        )}
+        {syllabusData.clo_import_report && (
+          <p className="mt-3 text-body-sm text-primary-green">
+            นำเข้าแล้ว: สร้าง CLO {syllabusData.clo_import_report.created.length} รายการ ผูก PLO{" "}
+            {syllabusData.clo_import_report.mapping_count} รายการ
+            {syllabusData.clo_import_report.skipped_existing.length > 0 &&
+              ` · ข้าม CLO ที่มีอยู่แล้ว: ${syllabusData.clo_import_report.skipped_existing.join(", ")}`}
+            {syllabusData.clo_import_report.missing_plos.length > 0 &&
+              ` · ไม่พบ PLO ในหลักสูตรนี้ จึงไม่ได้ผูก: ${syllabusData.clo_import_report.missing_plos.join(", ")}`}
+          </p>
+        )}
       </section>
+
+      {syllabusData.clo_draft && (
+        <section className="mt-6 rounded-md border-2 border-dashed border-status-draft bg-status-draft-tint p-4">
+          <p className="text-body-sm">
+            <b>ตัวอย่าง CLO จากไฟล์ — ยังไม่ได้นำเข้า</b> ตรวจให้ถูกต้องแล้วกดยืนยัน
+            (CLO ที่มีรหัสซ้ำกับของเดิมจะถูกข้าม)
+          </p>
+          <table className="mt-3 w-full text-body-sm">
+            <tbody>
+              {syllabusData.clo_draft.map((c) => (
+                <tr key={c.code} className="border-t border-border-default align-top">
+                  <td className="py-2 pr-3 font-mono">{c.code}</td>
+                  <td className="py-2 pr-3">{c.description}</td>
+                  <td className="py-2 font-mono text-text-secondary">{c.plo_codes.join(", ") || "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="mt-3 flex gap-3">
+            <form action={importCloDraft}>
+              <input type="hidden" name="curriculum_id" value={curriculumId} />
+              <input type="hidden" name="code" value={code} />
+              <Button type="submit" variant="primary">
+                ยืนยันนำเข้า {syllabusData.clo_draft.length} CLO และผูก PLO
+              </Button>
+            </form>
+            <form action={discardCloDraft}>
+              <input type="hidden" name="curriculum_id" value={curriculumId} />
+              <input type="hidden" name="code" value={code} />
+              <Button type="submit" variant="ghost">
+                ยกเลิก
+              </Button>
+            </form>
+          </div>
+        </section>
+      )}
 
       {draft && (
         <div className="mt-6 rounded-md border-2 border-dashed border-status-draft bg-status-draft-tint p-4 text-body-sm">

@@ -54,6 +54,38 @@ export async function extractWeeksFromDocxTable(
   return [...byWeek.entries()].sort((a, b) => a[0] - b[0]).map(([week_no, topic]) => ({ week_no, topic }));
 }
 
+export interface SyllabusClo {
+  code: string; // "CLO1"
+  description: string;
+  plo_codes: string[]; // ["PLO6", "PLO9"]
+}
+
+// Deterministic extraction of the "CLO and alignment with PLOs" table (faculty form, .docx):
+// columns are PLO | CLO | description | activities | assessment. A row may list several PLOs.
+export async function extractClosFromDocxTable(buffer: Buffer): Promise<SyllabusClo[] | null> {
+  const { value: html } = await mammoth.convertToHtml({ buffer });
+  const byCode = new Map<string, SyllabusClo>();
+
+  for (const table of html.match(/<table[\s\S]*?<\/table>/g) ?? []) {
+    if (!/Assessment|วิธีการประเมิน/.test(table) || !/PLO/.test(table)) continue;
+    for (const row of table.match(/<tr[\s\S]*?<\/tr>/g) ?? []) {
+      const cells = (row.match(/<t[dh][\s\S]*?<\/t[dh]>/g) ?? []).map(stripTags);
+      const m = cells[1]?.match(/^CLO\s*(\d+)$/i);
+      if (!m || !cells[2]) continue;
+      const code = `CLO${Number(m[1])}`;
+      const plos = [...(cells[0] ?? "").matchAll(/PLO\s*(\d+)/gi)].map((x) => `PLO${Number(x[1])}`);
+      const prev = byCode.get(code);
+      if (prev) {
+        for (const p of plos) if (!prev.plo_codes.includes(p)) prev.plo_codes.push(p);
+      } else {
+        byCode.set(code, { code, description: cells[2].slice(0, 500), plo_codes: [...new Set(plos)] });
+      }
+    }
+  }
+  if (byCode.size === 0) return null;
+  return [...byCode.values()].sort((a, b) => Number(a.code.slice(3)) - Number(b.code.slice(3)));
+}
+
 // Plain-text extraction of an uploaded syllabus file. .docx keeps table rows/cells cleanly
 // (preferred); .pdf text loses table structure and may garble Thai vowels — the AI step
 // compensates, and the instructor reviews the draft either way. Legacy .doc is not supported.
