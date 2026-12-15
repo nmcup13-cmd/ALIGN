@@ -11,7 +11,7 @@ logo=Image.open("/sessions/sweet-hopeful-shannon/mnt/mfu/align/align-app/public/
 qr=open("/tmp/sl/qr.svg").read()
 qr=qr.replace('<svg ','<svg viewBox="0 0 31 31" ',1)
 qr=re.sub(r'width="31" height="31"','width="100%" height="100%"',qr,1)
-clip=b64("/sessions/sweet-hopeful-shannon/mnt/mfu/align/docs/demo-day/RAISE2-XX-NAN-ALIGN.mp4")
+clip=b64("/sessions/sweet-hopeful-shannon/mnt/mfu/align/docs/demo-day/RAISE2-XX-NAN-ALIGN-real.mp4")
 F={w:b64(f"/tmp/sl/plex-{w}.woff2") for w in ("Regular","SemiBold","Bold")}
 html=open("/tmp/sl/template-th.html",encoding="utf-8").read()
 for k,v in {"@@DASH@@":dash,"@@CLO@@":clo,"@@MAP@@":mp,"@@BIRD@@":birdb,"@@LOGO@@":logob,"@@CLIP@@":clip,"@@QR@@":qr,"@@F400@@":F["Regular"],"@@F600@@":F["SemiBold"],"@@F700@@":F["Bold"]}.items():
