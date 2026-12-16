@@ -38,7 +38,7 @@ export default async function CloWeekMapPage({
       .where("is_deleted", "==", false)
       .get(),
     adminDb.collection("ai_match_results").where("course_id", "==", code).where("state", "==", "confirmed").get(),
-    curriculumRef.collection("clo_plo_mappings").orderBy(FieldPath.documentId()).startAt(prefix).endAt(prefix).get(),
+    curriculumRef.collection("clo_plo_mappings").orderBy(FieldPath.documentId()).startAt(prefix).endAt(`${prefix}\uf8ff`).get(),
   ]);
 
   const weekByRecordId = new Map<string, number>();

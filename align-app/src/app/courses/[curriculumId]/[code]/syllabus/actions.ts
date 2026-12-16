@@ -207,7 +207,7 @@ export async function importCloDraft(formData: FormData) {
     .collection("clo_plo_mappings")
     .orderBy(FieldPath.documentId())
     .startAt(prefix)
-    .endAt(prefix + "")
+    .endAt(prefix + "\uf8ff")
     .get();
   const ready = mappings.docs.some((d) => liveCodes.has((d.data() as { clo_id: string }).clo_id));
   await courseRef.update({ clo_plo_ready: ready });
