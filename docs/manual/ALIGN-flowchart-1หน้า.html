@@ -9,17 +9,17 @@
 :root{--bg:#F6F2EA;--surface:#FDFBF7;--line:#E2D9C8;--text:#2B2620;--sub:#6B6255;--green:#5B6E4F;--greent:#E8ECE2;--draft:#B8863C;--draftt:#F3E6CE;--gap:#A65D45;--gapt:#F5E3DC}
 *{box-sizing:border-box;margin:0}
 body{font-family:'IBM Plex Sans Thai Looped','Noto Sans Thai','Sarabun','Tahoma',sans-serif;background:var(--bg);color:var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.page{width:277mm;min-height:190mm;margin:0 auto;padding:5mm 8mm;display:flex;flex-direction:column;gap:5px}
+.page{width:277mm;min-height:190mm;margin:0 auto;padding:2.5mm 8mm;display:flex;flex-direction:column;gap:5px}
 header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--green);padding-bottom:6px}
 h1{font-size:22px;font-weight:700}h1 small{font-size:15px;font-weight:400;color:var(--sub);margin-left:10px}
 .url{font-family:monospace;font-size:14px;color:var(--green)}
 .lane{border:2px solid var(--line);border-radius:12px;background:var(--surface);padding:7px 10px}
-.lane h2{font-size:13px;color:var(--green);margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.lane h2{font-size:13px;color:var(--green);margin-bottom:13px;display:flex;gap:8px;align-items:center}
 .lane h2 span{background:var(--green);color:#fff;border-radius:999px;padding:1px 12px;font-size:13px;font-weight:600}
 .flow{display:flex;align-items:stretch;gap:0}
 .step{flex:1;border:2px solid var(--green);background:var(--greent);border-radius:10px;padding:6px 8px;position:relative;min-width:0}
 .step .n{position:absolute;top:-11px;left:10px;background:var(--green);color:#fff;border-radius:999px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
-.step b{display:block;font-size:13.5px;margin-top:5px;line-height:1.25}
+.step b{display:block;font-size:13.5px;margin-top:11px;line-height:1.25}
 .step p{font-size:11px;color:var(--sub);margin-top:2px;line-height:1.3}
 .step.ai{border:2px dashed var(--draft);background:var(--draftt)}
 .step.ai .n{background:var(--draft)}
@@ -58,7 +58,7 @@ i.s{display:inline-block;width:18px;height:11px;border-radius:3px;vertical-align
     <div class="arrow">➜</div>
     <div class="step"><div class="n">3</div><b>เพิ่มรายวิชา</b><p>เมนู “รายวิชา” → + เพิ่มรายวิชาใหม่ → เลือกหลักสูตรและวิชา</p></div>
     <div class="arrow">➜</div>
-    <div class="step"><div class="n">4</div><b>ใส่ CLO และผูก PLO</b><p>“จัดการ CLO” → พิมพ์เอง หรือ <u>อัปโหลด syllabus (.docx)</u> แล้วกด “ดึง CLO และ PLO จากไฟล์” → คลิกชิป PLO ให้เป็น ✓</p></div>
+    <div class="step"><div class="n">4</div><b>ใส่ CLO และผูก PLO</b><p>“วิเคราะห์ความสอดคล้อง CLO และ PLO” → พิมพ์เอง หรือ <u>อัปโหลด syllabus (.docx)</u> แล้วกด “ดึง CLO และ PLO จากไฟล์” → คลิกชิป PLO ให้เป็น ✓</p></div>
   </div>
   <div class="side">
     <div class="admin"><b>ผู้บริหารหลักสูตร</b> เป็นผู้อนุมัติบัญชีที่หน้า “จัดการบัญชีผู้ใช้”</div>

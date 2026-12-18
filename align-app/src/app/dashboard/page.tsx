@@ -60,7 +60,7 @@ async function InstructorDashboard({ uid }: { uid: string }) {
     const cov = coverageByCourse[i];
     const prog = progressByCourse[i];
     if (cov.totalCloCount === 0 || !c.clo_plo_ready) {
-      todos.push({ text: `${c.id} ${c.name}: ยังไม่ได้ใส่/ผูก CLO–PLO`, href: base, cta: "จัดการ CLO" });
+      todos.push({ text: `${c.id} ${c.name}: ยังไม่ได้ใส่/ผูก CLO–PLO`, href: base, cta: "วิเคราะห์ความสอดคล้อง CLO และ PLO" });
       return;
     }
     if (prog.pendingRecordIds.length > 0) {
@@ -128,7 +128,7 @@ async function InstructorDashboard({ uid }: { uid: string }) {
           <ul className="flex flex-col gap-2">
             {todos.map((t, i) => (
               <li key={i}>
-                <Card className="flex items-center justify-between gap-3">
+                <Card className="flex flex-wrap items-center justify-between gap-3">
                   <span className="text-body-sm text-text-primary">{t.text}</span>
                   <Link href={t.href}>
                     <Button variant="secondary" className="px-3 py-1">
