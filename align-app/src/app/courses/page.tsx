@@ -86,7 +86,7 @@ export default async function CoursesPage() {
                     {user.effectiveRole === "instructor" && c.instructor_id === user.uid && (
                       <Link href={`/courses/${c.curriculum_id}/${c.id}`}>
                         <Button variant="secondary" className="px-3 py-1">
-                          จัดการ CLO
+                          วิเคราะห์ความสอดคล้อง CLO และ PLO
                         </Button>
                       </Link>
                     )}

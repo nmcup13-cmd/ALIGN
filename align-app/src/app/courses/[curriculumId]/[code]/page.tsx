@@ -70,8 +70,18 @@ export default async function ManageCoursePage({
     courseRef.collection("overview_logs").orderBy("created_at", "desc").limit(1).get(),
   ]);
   const latestOverview = latestOverviewSnap.docs[0]?.data() as
-    | { summary: string; recommendations: string[]; coverage_percent: number | null }
+    | {
+        summary: string;
+        recommendations: string[];
+        coverage_percent: number | null;
+        total_clo_count: number;
+        matched_clo_count: number;
+      }
     | undefined;
+  // The saved AI summary never refreshes by itself, so flag it once the live CLO counts move on.
+  const isOverviewStale =
+    latestOverview !== undefined &&
+    (latestOverview.total_clo_count !== coverage.totalCloCount || latestOverview.matched_clo_count !== coverage.matchedCloCount);
 
   return (
     <PageShell width="md">
@@ -137,6 +147,16 @@ export default async function ManageCoursePage({
           <div className="mt-2 border-t border-border-default pt-3">
             {latestOverview ? (
               <div className="flex flex-col gap-2">
+                {isOverviewStale && (
+                  <p
+                    role="status"
+                    className="rounded-sm border border-status-gap bg-status-gap-tint px-3 py-2 text-body-sm text-text-primary"
+                  >
+                    <span className="font-medium">สรุปนี้เก่ากว่าข้อมูลปัจจุบัน</span> — ตอนสรุปมี CLO ยืนยันแล้ว{" "}
+                    {latestOverview.matched_clo_count}/{latestOverview.total_clo_count} ข้อ ตอนนี้ {coverage.matchedCloCount}/
+                    {coverage.totalCloCount} ข้อ กรุณากด “ให้ AI สรุปใหม่อีกครั้ง” ก่อนดาวน์โหลดเอกสาร Word
+                  </p>
+                )}
                 <p className="text-caption font-medium text-status-info">สรุปจาก AI (อ้างอิงเฉพาะข้อมูลที่ยืนยันแล้ว)</p>
                 <p className="text-body-sm text-text-primary">{latestOverview.summary}</p>
                 <p className="mt-1 text-caption font-medium text-text-secondary">ข้อเสนอแนะเพื่อการพัฒนา (Area of Improvement)</p>
